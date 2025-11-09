@@ -1,0 +1,79 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: PP Mori;
+}
+html , body{
+    height: 100%;
+    width: 100%;
+}
+main{
+    height: 100vh;
+    width: 100%;
+    background-color: rgb(165, 132, 226);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.panel{
+    height: 90%;
+    width: 80%;
+    border-radius: 10px;
+    background-color: rgb(208, 188, 245);
+    overflow: hidden;
+
+}
+.ptop{
+    height: 90px;
+    width: 100%;
+    background-color: blueviolet;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+.element{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.box{
+    color: rgb(237, 119, 119);
+    font-size: 25px;
+    font-weight: 600;
+    padding: 10px 20px;
+    background-color: #fff;
+    border-radius: 5px;
+}
+.pbottom{
+    height: calc(100% - 90px);
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    padding: 12px 15px;
+    display: flex;
+    color: white;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+.ram{
+    width: 100%;
+    text-align: center;
+    /* background-color: azure ; */
+}
+.bubble{
+    height: 65px;
+    width: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 18px;
+    font-weight: 700;
+    background-color: #e8daf4;
+}
