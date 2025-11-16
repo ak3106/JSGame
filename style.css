@@ -1,79 +1,188 @@
-*{
+/* 1. Global Reset & Typography Enhancement */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: PP Mori;
+    /* Using a widely available, modern sans-serif font stack */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-html , body{
+html, body {
     height: 100%;
     width: 100%;
 }
-main{
+/* 2. Main Background Refinement */
+main {
     height: 100vh;
     width: 100%;
-    background-color: rgb(165, 132, 226);
+    /* Subtle gradient background for depth */
+    background: linear-gradient(135deg, rgb(165, 132, 226) 0%, rgb(130, 100, 200) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.panel{
-    height: 90%;
-    width: 80%;
-    border-radius: 10px;
-    background-color: rgb(208, 188, 245);
+.panel {
+    height: 95%; 
+    width: 90%; 
+    max-width: 1000px;
+    border-radius: 15px; /* Slightly larger border-radius */
+    background-color: #ffffff; /* White background for clean look */
+    /* Add a subtle shadow for elevation */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); 
     overflow: hidden;
-
 }
-.ptop{
+
+/* 3. Top Panel (Scoreboard) Enhancement */
+.ptop {
     height: 90px;
     width: 100%;
-    background-color: blueviolet;
+    /* Darker, professional header color */
+    background-color: #4a148c; 
     color: white;
     display: flex;
     align-items: center;
     justify-content: space-around;
+    padding: 0 20px;
+    /* Bottom border or shadow to separate from game area */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
-.element{
+.element {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 20px;
+    /* Adjusting heading weight */
+    font-weight: 300; 
 }
-.box{
-    color: rgb(237, 119, 119);
-    font-size: 25px;
-    font-weight: 600;
+.element h2 {
+    font-size: 1.2em;
+    letter-spacing: 0.5px;
+}
+.box {
+    /* Cleaner font color */
+    color: #4a148c; 
+    font-size: 24px;
+    font-weight: 700;
     padding: 10px 20px;
     background-color: #fff;
-    border-radius: 5px;
+    border-radius: 8px; /* Rounded corners for the boxes */
+    /* Inner shadow for "pressed" or elevated effect */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-width: 70px; /* Ensure boxes have minimum width */
+    text-align: center;
 }
-.pbottom{
+
+/* 4. Bottom Panel (Game Area) Refinement */
+.pbottom {
     height: calc(100% - 90px);
     width: 100%;
-    justify-content: center;
-    align-items: center;
-    background-color: #000;
-    padding: 12px 15px;
+    /* Light grey/off-white background for better contrast */
+    background-color: #f5f5f5; 
+    padding: 15px;
     display: flex;
-    color: white;
+    color: #333; /* Darker text for score/game over */
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px; 
+    overflow-y: auto;
+    justify-content: center;
+    align-content: flex-start; /* Bubbles start from the top */
 }
 
-
-.ram{
-    width: 100%;
-    text-align: center;
-    /* background-color: azure ; */
-}
-.bubble{
-    height: 65px;
-    width: 65px;
+/* 5. Bubble Styling and Interaction */
+.bubble {
+    height: 60px; 
+    width: 60px;
+    min-width: 60px; 
+    min-height: 60px; 
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #000;
-    font-size: 18px;
+    color: white; /* White text on bubbles */
+    font-size: 20px;
     font-weight: 700;
-    background-color: #e8daf4;
+    /* A vibrant, flat color for bubbles */
+    background-color: #15002c; /* Cyan/Teal */
+    cursor: pointer;
+    /* Transition for smooth hover/click effect */
+    transition: all 0.2s ease-in-out; 
+    /* Subtle shadow for a 3D effect */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); 
+}
+/* Enhanced Hover Effect */
+.bubble:hover {
+    background-color: #2c0071eb; /* Darker on hover */
+    transform: scale(1.05); /* Slight zoom on hover */
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+}
+/* Active/Click Effect (for visual feedback) */
+.bubble:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 6. Game Over Screen Styling */
+.ram {
+    width: 100%;
+    text-align: center;
+    margin-top: 50px;
+}
+.pbottom h1 {
+    font-size: 2.5em;
+    color: #4a148c; /* Match header color */
+    text-align: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+.pbottom h1:nth-of-type(2) { /* Targeting the final score text */
+    font-size: 1.5em;
+    color: #333;
+}
+
+
+/* 7. Mobile Responsiveness (Refined) */
+@media (max-width: 600px) {
+    .panel {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .ptop {
+        height: 60px; 
+        padding: 0 10px;
+        justify-content: space-between;
+    }
+
+    .element {
+        gap: 5px;
+    }
+    
+    .element h2 {
+        font-size: 0.8em; 
+    }
+
+    .box {
+        font-size: 16px; 
+        padding: 5px 10px;
+        min-width: 50px;
+    }
+
+    .pbottom {
+        height: calc(100% - 60px); 
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .bubble {
+        height: 45px; /* Slightly larger than previous mobile size */
+        width: 45px;
+        min-width: 45px;
+        min-height: 45px;
+        font-size: 16px;
+        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .bubble:hover {
+        transform: none; /* Disable zoom on touch devices */
+    }
 }
